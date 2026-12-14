@@ -19,15 +19,18 @@ oms-bot/
 │   ├── llm.py                 Bedrock model setup, the answer form, prompt loading
 │   ├── tracing.py             traces and eval scores (AgentCore Observability)
 │   ├── sterling.py            the one place that talks to Sterling, read-only (a fake SQLite file for now)
-│   ├── tools/                 one file per tool: audit.py, capacity.py, orders.py, ...
+│   ├── tools/                 one file per tool: audit.py, capacity.py, orders.py, ... (deployed as read-only Lambdas behind AgentCore Gateway)
 │   ├── workflows/             multi-step investigations and recommendations (Sprints 2-3)
 │   └── prompts/               prompts as Markdown files the team can review
 ├── data/sterling/             fake Sterling responses for offline work and tests
 ├── evals/                     test questions, runner, judge, KPI definitions
 ├── tests/                     unit tests with a fake model and a fake Sterling client
-├── docs/                      plan, architecture, diagrams
+├── docs/                      project documentation
+│   ├── roadmap.md             scope, sprints, decisions, open questions
+│   ├── diagrams/              C4 model, sequence diagrams, AWS solution architecture
+│   └── plans/                 one plan per piece of work, house style
 ├── frontend/                  chat widget for the OMS dashboard
-├── infra/                     deployment into Tapestry's AWS account
+├── infra/                     AWS resources as code: Runtime, Gateway, Identity, Policies, Memory, Knowledge Base, OpenSearch (Sprint 0 onward)
 ├── app.py                     AgentCore Runtime entrypoint: /ping and /invocations (Sprint 0)
 ├── Dockerfile                 ARM64 image for AgentCore Runtime (Sprint 0)
 ├── ask.py                     ask the bot a question from the command line (needs AWS credentials)
