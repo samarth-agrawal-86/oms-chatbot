@@ -6,18 +6,26 @@
 sequenceDiagram
   autonumber
   participant U as User (chat widget)
+  participant I as AgentCore Identity
   participant A as Agent API
   participant G as LangGraph agent
-  participant T as Tool
+  participant P as AgentCore Policies
+  participant W as AgentCore Gateway
+  participant T as Tool (Lambda)
   participant S as Sterling
-  U->>A: "All changes to order #X" + identity and role from the OMS dashboard
-  A->>A: Check identity and role
+  U->>I: "All changes to order #X" + token from the OMS dashboard
+  I->>I: Validate token, read user and role
+  I->>A: Question + user and role
   A->>G: Question + user
   G->>G: Pull out order number, pick audit tool
-  G->>T: audit(order=X)
+  G->>P: May this role call audit?
+  P-->>G: Allowed
+  G->>W: audit(order=X)
+  W->>T: Invoke tool
   T->>S: Read-only Sterling API call
   S-->>T: Records
-  T-->>G: Rows + data used
+  T-->>W: Rows + data used
+  W-->>G: Rows + data used
   G-->>A: Answer with the data it is based on
   A-->>U: Streamed answer, chart if any
 ```
