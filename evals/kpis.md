@@ -1,6 +1,6 @@
 # KPIs
 
-Measured on the test set on every change. Targets are set once the UAT accuracy target is known (open question 9 in [`plans/roadmap.md`](../plans/roadmap.md)).
+Measured on the test set on every change. Targets are set once the UAT accuracy target is known (open question 9 in [`docs/roadmap.md`](../docs/roadmap.md)).
 
 ## Answer quality
 

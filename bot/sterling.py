@@ -1,5 +1,5 @@
 """The only code that talks to Sterling. Today it reads a local read-only SQLite file shaped like Sterling's tables;
-the body of run_query changes when the real access path is known (see docs/architecture.md, Decisions pending)."""
+the body of run_query changes when the real access path is known (see docs/roadmap.md, Open questions)."""
 
 import sqlite3
 from dataclasses import dataclass

@@ -2,7 +2,7 @@
 
 A chat-based AI data analyst for Tapestry's IBM Sterling Order Management System. Business users ask questions in plain English: retrieve orders, get insights, investigate causes. The bot is read-only and advice-only.
 
-The plan, scope and sprint order are in [`plans/roadmap.md`](plans/roadmap.md). The design is in [`docs/architecture.md`](docs/architecture.md), with diagrams in [`docs/diagrams/`](docs/diagrams/).
+The plan, scope and sprint order are in [`docs/roadmap.md`](docs/roadmap.md). The design is in the diagrams in [`docs/diagrams/`](docs/diagrams/): the C4 model, sequence diagrams and the AWS solution architecture.
 
 ## Layout
 
@@ -46,7 +46,15 @@ uv run python -m bot.graph   # prints the graph as a Mermaid diagram
 
 **Left out from stage 04:** help-doc search, the write path (action tools, approval, idempotency) because oms-bot is read-only and advice-only, the human handoff step, and the `learn/` lessons.
 
-Open structure decisions are in "Decisions pending" in [`docs/architecture.md`](docs/architecture.md).
+Open structure decisions are in "Open questions" in [`docs/roadmap.md`](docs/roadmap.md).
+
+## Design rules
+
+- **Authorization sits outside the model.** AgentCore Policies checks the user's role before any tool runs. The model never decides who may see what.
+- **Read-only.** No tool has write access to Sterling.
+- **Fixed tools first, text-to-SQL second.**
+- **Every answer shows the data it came from, and never guesses.**
+- **No customer data in logs.**
 
 ## Conventions
 

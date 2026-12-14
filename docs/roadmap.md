@@ -16,7 +16,7 @@
 Decided 14 Dec 2026.
 
 - **No data outside Sterling.** Every answer comes from Sterling's data. Capacity data and ESB drop times are expected there too; Sprint 0 confirms the fields.
-- **Sterling APIs only.** MCP is out of scope.
+- **Sterling APIs only.**
 - **Chat is a widget inside the OMS dashboard.** Not Teams and not a standalone app.
 - **AWS services first.** Tracing, hosting and the rest of the agent stack use AgentCore and Bedrock services inside Tapestry's AWS account wherever they exist.
 - **The agent runs on AgentCore Runtime.** Hosting approval from Tapestry's IT and security is still needed (see open question 5).
@@ -404,3 +404,10 @@ Test scripts, user accounts, a stable environment, training and a known-issues l
 9. **Accuracy target for UAT:** set after the API capabilities are known.
 10. **How the assistant is used:** during live customer calls, or for analysis at a desk? This shapes how fast answers need to be.
 11. **OMS dashboard:** who owns it, how is the widget embedded, and how does the dashboard pass the user's identity and role to the agent?
+12. **Network path:** how do the tool Lambdas reach the Sterling APIs (private link, VPN or an allow-listed endpoint)? Owner: Tapestry IT. Needed by Sprint 0.
+13. **Sterling reference documents** (schema design, table details, glossary): where do they live, and may they go in git? They are Tapestry's documents. Owners: Tapestry, AI Architect. Needed by Sprint 0.
+14. **Widget code:** is it in this repo (`frontend/`) or in the dashboard team's repo? Owners: Tapestry dashboard team, Full Stack Engineer. Needed by Sprint 0.
+15. **Infrastructure tooling:** Terraform or CDK for `infra/`? Owner: AI Architect. Needed by Sprint 0.
+16. **Where the Data Engineer's pieces live** (aggregation layer, metric definitions, business calendar): flat modules in `bot/` until there are more than three or four. Owners: AI Architect, Data Engineer. Needed by Sprint 1.
+17. **One `sterling.py`, or a `bot/sterling/` package?** One file until it passes about 300 lines. Owner: AI Architect. Needed by Sprint 1.
+18. **Business rules** (at risk of cancellation, missed SLA, ...): inside each tool, or one shared `bot/rules.py` so each rule has one definition? Owner: AI Architect. Needed by Sprint 1.
